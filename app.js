@@ -35,12 +35,6 @@ viewer?.addEventListener('close', () => trigger?.focus());
 for (const control of document.querySelectorAll('.comparison input')) {
   control.addEventListener('input', () => control.closest('figure').style.setProperty('--reveal', control.value + '%'));
 }
-document.querySelector('#contact-form')?.addEventListener('submit', event => {
-  event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const message = ['Здравствуйте! Хочу обсудить 3D-визуализацию.', 'Имя: ' + data.get('name'), 'Контакт: ' + data.get('contact'), 'Проект: ' + data.get('project')].join('\n');
-  location.href = 'https://t.me/Real_3d_vizer?text=' + encodeURIComponent(message);
-});
 const framesForHero = [...document.querySelectorAll('.hero-frames img')];
 let heroFrame = 0;
 if (framesForHero.length > 1) {
