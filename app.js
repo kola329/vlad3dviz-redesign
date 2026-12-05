@@ -5,11 +5,26 @@ const paging = viewer?.querySelector('output');
 let trigger;
 let frames = [];
 let position = 0;
+const neighborFrames = new Map();
+function warmGalleryNeighbors() {
+  const neighbors = new Set([-1, 1].map(step => frames[(position + step + frames.length) % frames.length]));
+  for (const key of neighborFrames.keys()) {
+    if (!neighbors.has(key)) neighborFrames.delete(key);
+  }
+  for (const name of neighbors) {
+    if (name === frames[position] || neighborFrames.has(name)) continue;
+    const image = new Image();
+    image.fetchPriority = 'low';
+    image.src = 'images/' + name + '.jpg';
+    neighborFrames.set(name, image);
+  }
+}
 function showFrame(offset) {
   position = (position + offset + frames.length) % frames.length;
   preview.src = 'images/' + frames[position] + '.jpg';
   preview.alt = trigger.getAttribute('aria-label').replace('Открыть ', '') + ', кадр ' + (position + 1);
   paging.textContent = (position + 1) + ' / ' + frames.length;
+  warmGalleryNeighbors();
 }
 for (const button of galleryButtons) {
   button.addEventListener('click', () => {
@@ -31,7 +46,10 @@ document.querySelector('#close')?.addEventListener('click', () => viewer.close()
 viewer?.addEventListener('click', event => {
   if (event.target === viewer) viewer.close();
 });
-viewer?.addEventListener('close', () => trigger?.focus());
+viewer?.addEventListener('close', () => {
+  neighborFrames.clear();
+  trigger?.focus();
+});
 for (const control of document.querySelectorAll('.comparison input')) {
   control.addEventListener('input', () => control.closest('figure').style.setProperty('--reveal', control.value + '%'));
 }
