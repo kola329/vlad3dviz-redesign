@@ -95,3 +95,4 @@ form input, form textarea {
 
 footer .logo{display:inline-flex;align-items:center;gap:0}
 footer .footer-mark{width:42px;height:42px;object-fit:contain;margin-right:12px}
+.studio p:not(.label){max-width:58ch}
