@@ -87,6 +87,7 @@ form input, form textarea {
   object-fit: contain;
   mix-blend-mode: multiply;
 }
+.scope-crop > img.scope-plan { object-fit: cover; object-position: center; }
 .scope-crop > img.scope-documents { object-fit: cover; object-position: center 53%; filter: saturate(.65) contrast(.97); }
 .tariff-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,38px);align-items:start}
 .tariff{border:1px solid var(--line);background:var(--paper);padding:clamp(20px,3vw,46px);min-width:0}
