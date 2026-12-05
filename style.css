@@ -109,3 +109,16 @@ footer .footer-mark{width:42px;height:42px;object-fit:contain;margin-right:12px}
 .studio p:not(.label){max-width:58ch}
 
 .viewer-original{text-align:center;padding:0 12px 10px}.viewer-original a{display:inline-block;padding:7px 10px;color:var(--bronze);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+
+.comparison-draggable > div { cursor: ew-resize; touch-action: pan-y; }
+.comparison-draggable > div::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: clamp(1px, var(--reveal, 50%), calc(100% - 1px));
+  width: 2px;
+  transform: translateX(-50%);
+  background: #f8ecdd;
+  box-shadow: 0 0 6px #000;
+  pointer-events: none;
+}

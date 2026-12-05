@@ -69,3 +69,21 @@ if (framesForHero.length > 1) {
     heroFrame = next;
   }, 5000);
 }
+
+for (const figure of document.querySelectorAll('.comparison-draggable')) {
+  const surface = figure.querySelector('div');
+  const range = figure.querySelector('input');
+  function moveDivider(event) {
+    const bounds = surface.getBoundingClientRect();
+    range.value = String(Math.round(100 * (event.clientX - bounds.left) / bounds.width));
+    range.dispatchEvent(new Event('input'));
+  }
+  surface.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    surface.setPointerCapture(event.pointerId);
+    moveDivider(event);
+  });
+  surface.addEventListener('pointermove', event => {
+    if (surface.hasPointerCapture(event.pointerId)) moveDivider(event);
+  });
+}
