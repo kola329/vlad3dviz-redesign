@@ -2,6 +2,7 @@ const galleryButtons = document.querySelectorAll('[data-frames]');
 const viewer = document.querySelector('#viewer');
 const preview = viewer?.querySelector('img');
 const paging = viewer?.querySelector('output');
+const originalLink = viewer?.querySelector('.viewer-original a');
 let trigger;
 let frames = [];
 let position = 0;
@@ -15,13 +16,15 @@ function warmGalleryNeighbors() {
     if (name === frames[position] || neighborFrames.has(name)) continue;
     const image = new Image();
     image.fetchPriority = 'low';
-    image.src = 'images/' + name + '.jpg';
+    image.src = 'images/' + name + '-view.webp';
+    image.decode().catch(() => {});
     neighborFrames.set(name, image);
   }
 }
 function showFrame(offset) {
   position = (position + offset + frames.length) % frames.length;
-  preview.src = 'images/' + frames[position] + '.jpg';
+  preview.src = 'images/' + frames[position] + '-view.webp';
+  if (originalLink) originalLink.href = 'images/' + frames[position] + '.jpg';
   preview.alt = trigger.getAttribute('aria-label').replace('Открыть ', '') + ', кадр ' + (position + 1);
   paging.textContent = (position + 1) + ' / ' + frames.length;
   warmGalleryNeighbors();
