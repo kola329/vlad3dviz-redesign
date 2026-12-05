@@ -27,8 +27,9 @@ function installPointerTrail() {
   canvas.setAttribute('aria-hidden', 'true');
   document.body.append(canvas);
 
-  const points = [];
-  const duration = 260;
+  const particles = [];
+  let previous;
+  const duration = 470;
   let frame = 0;
   function resize() {
     const scale = Math.min(devicePixelRatio || 1, 2);
@@ -38,23 +39,20 @@ function installPointerTrail() {
   }
   function draw(now) {
     context.clearRect(0, 0, innerWidth, innerHeight);
-    while (points.length && now - points[0].time >= duration) points.shift();
-    for (let index = 1; index < points.length; index++) {
-      const start = points[index - 1];
-      const end = points[index];
-      const strength = 1 - Math.max(0, now - end.time) / duration;
-      context.strokeStyle = 'rgba(211,170,121,' + strength * .64 + ')';
-      context.lineWidth = 1 + strength;
-      context.lineCap = 'round';
+    while (particles.length && now - particles[0].time >= duration) particles.shift();
+    for (const particle of particles) {
+      const age = Math.max(0, now - particle.time);
+      const opacity = (1 - age / duration) ** 1.5;
+      context.fillStyle = 'rgba(' + particle.color + ',' + opacity * .85 + ')';
       context.beginPath();
-      context.moveTo(start.x, start.y);
-      context.lineTo(end.x, end.y);
-      context.stroke();
+      context.arc(particle.x + particle.dx * age, particle.y + particle.dy * age, particle.size, 0, Math.PI * 2);
+      context.fill();
     }
-    frame = points.length ? requestAnimationFrame(draw) : 0;
+    frame = particles.length ? requestAnimationFrame(draw) : 0;
   }
   function clear() {
-    points.length = 0;
+    particles.length = 0;
+    previous = undefined;
     cancelAnimationFrame(frame);
     frame = 0;
     context.clearRect(0, 0, innerWidth, innerHeight);
@@ -66,10 +64,26 @@ function installPointerTrail() {
   document.addEventListener('pointerleave', clear);
   document.addEventListener('pointermove', event => {
     if (!enabled.matches || event.pointerType !== 'mouse' || document.querySelector('dialog[open]')) return;
-    const previous = points.at(-1);
-    if (previous && (Math.hypot(event.clientX - previous.x, event.clientY - previous.y) > 100 || performance.now() - previous.time > 85)) points.length = 0;
-    points.push({ x: event.clientX, y: event.clientY, time: performance.now() });
-    if (points.length > 32) points.shift();
+    const now = performance.now();
+    const current = { x: event.clientX, y: event.clientY, time: now };
+    const distance = previous ? Math.hypot(current.x - previous.x, current.y - previous.y) : 0;
+    const continuous = previous && distance <= 95 && now - previous.time < 90;
+    const particlesToAdd = continuous ? Math.min(11, Math.max(2, Math.ceil(distance / 4))) : 2;
+    for (let index = 0; index < particlesToAdd; index++) {
+      const blend = (index + .5) / particlesToAdd;
+      const offset = () => (Math.random() - .5) * 12;
+      particles.push({
+        x: (continuous ? previous.x + (current.x - previous.x) * blend : current.x) + offset(),
+        y: (continuous ? previous.y + (current.y - previous.y) * blend : current.y) + offset(),
+        time: now,
+        dx: offset() * .008,
+        dy: offset() * .006 + .016,
+        size: .55 + Math.random() * 1.05,
+        color: Math.random() < .26 ? '255,225,150' : '223,174,79'
+      });
+    }
+    previous = current;
+    if (particles.length > 130) particles.splice(0, particles.length - 130);
     if (!frame) frame = requestAnimationFrame(draw);
   }, { passive: true });
 }
