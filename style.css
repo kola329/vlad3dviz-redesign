@@ -92,3 +92,6 @@ form input, form textarea {
 .tariff details[open] summary::after{content:'−'}
 .tariff-support{margin-top:18px;color:var(--secondary)}
 @media(max-width:640px){.tariff-grid{grid-template-columns:1fr}.tariff .contact-link{width:100%;text-align:center}}
+
+footer .logo{display:inline-flex;align-items:center;gap:0}
+footer .footer-mark{width:42px;height:42px;object-fit:contain;margin-right:12px}
