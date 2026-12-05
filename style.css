@@ -133,3 +133,5 @@ footer .footer-mark{width:42px;height:42px;object-fit:contain;margin-right:12px}
 .contacts-footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;border-top:1px solid var(--line);padding:20px 0;margin-top:30px;color:var(--secondary)}
 @media(max-width:900px){.contacts-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.contacts-footer-grid{grid-template-columns:1fr}}
+
+.legal-copy{max-width:1060px;margin-inline:auto}.legal-copy h1{font-size:clamp(38px,6vw,76px);overflow-wrap:anywhere}.legal-copy section{margin-top:30px}.legal-copy section h2{font-size:clamp(22px,3vw,32px);margin-bottom:12px}.legal-copy section p+p{margin-top:10px}.legal-copy section a,.form-policy a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}@media(min-width:901px){.contacts-footer-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
